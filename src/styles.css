@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-background: #0c0e11;
+  --color-foreground: #e8eaed;
+  --color-card: #14171c;
+  --color-card-foreground: #e8eaed;
+  --color-muted: #1c2027;
+  --color-muted-foreground: #9aa1ab;
+  --color-subtle: #6e7681;
+  --color-border: #2a2e35;
+  --color-primary: #e7ebf0;
+  --color-primary-foreground: #14161a;
+  --color-secondary: #1c2027;
+  --color-secondary-foreground: #e8eaed;
+  --color-destructive: #d16158;
+  --color-destructive-foreground: #1a0e0d;
+  --color-go: #3faf78;
+  --color-ring: #c5ccd6;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

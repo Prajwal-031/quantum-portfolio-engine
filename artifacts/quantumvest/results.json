@@ -1,0 +1,872 @@
+{
+  "seed": 42,
+  "tickers": [
+    "AAPL",
+    "GOOGL",
+    "JPM",
+    "JNJ",
+    "XOM",
+    "PG"
+  ],
+  "days": 252,
+  "budget_assets": 3,
+  "penalty": 2.0,
+  "risk_free": 0.02,
+  "mu": [
+    0.03688,
+    -0.0602,
+    -0.01203,
+    0.10549,
+    0.00562,
+    0.00792
+  ],
+  "scale_r": 0.2169029833641609,
+  "scale_v": 0.31010866309651275,
+  "n_states": 64,
+  "n_feasible": 20,
+  "ising_max_abs_error": 7.105427357601002e-15,
+  "hypervolume_reference": {
+    "vol": 0.23324629950396414,
+    "ret": -0.0422049465822552
+  },
+  "hypervolume_exact": 0.010128551324552943,
+  "hypervolume_qaoa": 0.010128551324552943,
+  "exact_pareto_count": 2,
+  "qaoa_pareto_count": 2,
+  "qaoa_recovered_exact_pareto": 2,
+  "min_risk": {
+    "bitstring": "000111",
+    "names": [
+      "JNJ",
+      "XOM",
+      "PG"
+    ],
+    "return_pct": 3.97,
+    "vol_pct": 12.2,
+    "sharpe": 0.161
+  },
+  "max_return": {
+    "bitstring": "100101",
+    "names": [
+      "AAPL",
+      "JNJ",
+      "PG"
+    ],
+    "return_pct": 5.01,
+    "vol_pct": 13.52,
+    "sharpe": 0.223
+  },
+  "max_sharpe": {
+    "bitstring": "100101",
+    "names": [
+      "AAPL",
+      "JNJ",
+      "PG"
+    ],
+    "return_pct": 5.01,
+    "vol_pct": 13.52,
+    "sharpe": 0.223
+  },
+  "sweep_ends": {
+    "w0": {
+      "w": 0.0,
+      "exact_bitstring": "100101",
+      "exact_feasible": true,
+      "exact_energy": -0.6928818649076618,
+      "qaoa_energy": -0.08096054439372989,
+      "gap": 0.6119213205139319,
+      "p_ground": 0.05368894769594725,
+      "feasible_mass": 0.9517159127831801,
+      "shot_feasibility": 0.950927734375,
+      "qaoa_best_bitstring": "100101",
+      "qaoa_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "exact_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "gammas": [
+        0.19541392985747752,
+        0.7597181172738455
+      ],
+      "betas": [
+        0.4843653146867447,
+        0.8917104481727997
+      ]
+    },
+    "w05": {
+      "w": 0.5,
+      "exact_bitstring": "100101",
+      "exact_feasible": true,
+      "exact_energy": -0.08110325617832359,
+      "qaoa_energy": 0.6100509219292929,
+      "gap": 0.6911541781076165,
+      "p_ground": 0.04655889032874554,
+      "feasible_mass": 0.8711195859897193,
+      "shot_feasibility": 0.871826171875,
+      "qaoa_best_bitstring": "100101",
+      "qaoa_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "exact_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "gammas": [
+        0.19238602168446983,
+        0.7492916255237211
+      ],
+      "betas": [
+        0.48336702760711026,
+        0.8952335759168613
+      ]
+    },
+    "w1": {
+      "w": 1.0,
+      "exact_bitstring": "000111",
+      "exact_feasible": true,
+      "exact_energy": 0.4321204199858997,
+      "qaoa_energy": 1.5338827038558753,
+      "gap": 1.1017622838699757,
+      "p_ground": 0.03434497723454224,
+      "feasible_mass": 0.6768346671261094,
+      "shot_feasibility": 0.680908203125,
+      "qaoa_best_bitstring": "000111",
+      "qaoa_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "exact_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "gammas": [
+        0.17452232617894842,
+        1.4546291712611334
+      ],
+      "betas": [
+        -0.26661823391879313,
+        -0.015573317639144175
+      ]
+    }
+  },
+  "depth": [
+    {
+      "p": 1,
+      "gap": 1.1367461574520834,
+      "p_ground": 0.03481814479348334,
+      "feasible_mass": 0.6702118443868907,
+      "shot_feasibility": 0.68505859375,
+      "rzz": 15,
+      "cx_equivalent": 30,
+      "logical_depth": 8
+    },
+    {
+      "p": 2,
+      "gap": 0.6397028992978087,
+      "p_ground": 0.04732771476711165,
+      "feasible_mass": 0.9382794190199871,
+      "shot_feasibility": 0.94384765625,
+      "rzz": 30,
+      "cx_equivalent": 60,
+      "logical_depth": 15
+    },
+    {
+      "p": 3,
+      "gap": 0.45605615046032466,
+      "p_ground": 0.08058328261627111,
+      "feasible_mass": 0.9246260401074294,
+      "shot_feasibility": 0.927978515625,
+      "rzz": 45,
+      "cx_equivalent": 90,
+      "logical_depth": 22
+    }
+  ],
+  "shots": [
+    {
+      "shots": 256,
+      "empirical_p_ground": 0.07421875,
+      "shot_feasibility": 0.89453125,
+      "exact_p_ground": 0.04655889032874554
+    },
+    {
+      "shots": 1024,
+      "empirical_p_ground": 0.0634765625,
+      "shot_feasibility": 0.8828125,
+      "exact_p_ground": 0.04655889032874554
+    },
+    {
+      "shots": 4096,
+      "empirical_p_ground": 0.052734375,
+      "shot_feasibility": 0.880126953125,
+      "exact_p_ground": 0.04655889032874554
+    }
+  ],
+  "noise": [
+    {
+      "model": "Ideal statevector",
+      "p_ground": 0.04655889032874554,
+      "feasible_mass": 0.8711195859897193,
+      "shot_feasibility": 0.8740234375
+    },
+    {
+      "model": "3% readout flips",
+      "p_ground": 0.0397561065571896,
+      "feasible_mass": 0.7444738740478535,
+      "shot_feasibility": 0.743896484375
+    },
+    {
+      "model": "15% uniform mix + 3% readout",
+      "p_ground": 0.036136440573611144,
+      "feasible_mass": 0.679677792940675,
+      "shot_feasibility": 0.673583984375
+    }
+  ],
+  "layer1": {
+    "gamma": 0.19238602168446983,
+    "beta": 0.48336702760711026,
+    "rx_angle": 0.9667340552142205,
+    "h": [
+      -0.12351,
+      -0.22337,
+      -0.12086,
+      0.0763,
+      -0.08418,
+      -0.03192
+    ],
+    "rz": [
+      -0.04752,
+      -0.08595,
+      -0.0465,
+      0.02936,
+      -0.03239,
+      -0.01228
+    ]
+  },
+  "qubo_diagonal": [
+    -9.93586,
+    -9.72822,
+    -9.89808,
+    -10.20929,
+    -9.93313,
+    -9.9912
+  ],
+  "books": [
+    {
+      "bitstring": "100101",
+      "names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "return_pct": 5.01,
+      "vol_pct": 13.52,
+      "sharpe": 0.223
+    },
+    {
+      "bitstring": "100110",
+      "names": [
+        "AAPL",
+        "JNJ",
+        "XOM"
+      ],
+      "return_pct": 4.93,
+      "vol_pct": 15.38,
+      "sharpe": 0.191
+    },
+    {
+      "bitstring": "000111",
+      "names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "return_pct": 3.97,
+      "vol_pct": 12.2,
+      "sharpe": 0.161
+    },
+    {
+      "bitstring": "101100",
+      "names": [
+        "AAPL",
+        "JPM",
+        "JNJ"
+      ],
+      "return_pct": 4.34,
+      "vol_pct": 16.32,
+      "sharpe": 0.144
+    },
+    {
+      "bitstring": "001101",
+      "names": [
+        "JPM",
+        "JNJ",
+        "PG"
+      ],
+      "return_pct": 3.38,
+      "vol_pct": 12.69,
+      "sharpe": 0.109
+    },
+    {
+      "bitstring": "001110",
+      "names": [
+        "JPM",
+        "JNJ",
+        "XOM"
+      ],
+      "return_pct": 3.3,
+      "vol_pct": 14.77,
+      "sharpe": 0.088
+    },
+    {
+      "bitstring": "110100",
+      "names": [
+        "AAPL",
+        "GOOGL",
+        "JNJ"
+      ],
+      "return_pct": 2.74,
+      "vol_pct": 19.64,
+      "sharpe": 0.038
+    },
+    {
+      "bitstring": "010101",
+      "names": [
+        "GOOGL",
+        "JNJ",
+        "PG"
+      ],
+      "return_pct": 1.77,
+      "vol_pct": 13.08,
+      "sharpe": -0.017
+    },
+    {
+      "bitstring": "010110",
+      "names": [
+        "GOOGL",
+        "JNJ",
+        "XOM"
+      ],
+      "return_pct": 1.7,
+      "vol_pct": 14.88,
+      "sharpe": -0.02
+    },
+    {
+      "bitstring": "100011",
+      "names": [
+        "AAPL",
+        "XOM",
+        "PG"
+      ],
+      "return_pct": 1.68,
+      "vol_pct": 15.2,
+      "sharpe": -0.021
+    },
+    {
+      "bitstring": "101010",
+      "names": [
+        "AAPL",
+        "JPM",
+        "XOM"
+      ],
+      "return_pct": 1.02,
+      "vol_pct": 18.47,
+      "sharpe": -0.053
+    },
+    {
+      "bitstring": "101001",
+      "names": [
+        "AAPL",
+        "JPM",
+        "PG"
+      ],
+      "return_pct": 1.09,
+      "vol_pct": 15.96,
+      "sharpe": -0.057
+    },
+    {
+      "bitstring": "011100",
+      "names": [
+        "GOOGL",
+        "JPM",
+        "JNJ"
+      ],
+      "return_pct": 1.11,
+      "vol_pct": 15.58,
+      "sharpe": -0.057
+    },
+    {
+      "bitstring": "110010",
+      "names": [
+        "AAPL",
+        "GOOGL",
+        "XOM"
+      ],
+      "return_pct": -0.59,
+      "vol_pct": 21.46,
+      "sharpe": -0.121
+    },
+    {
+      "bitstring": "110001",
+      "names": [
+        "AAPL",
+        "GOOGL",
+        "PG"
+      ],
+      "return_pct": -0.51,
+      "vol_pct": 19.52,
+      "sharpe": -0.129
+    },
+    {
+      "bitstring": "001011",
+      "names": [
+        "JPM",
+        "XOM",
+        "PG"
+      ],
+      "return_pct": 0.05,
+      "vol_pct": 14.54,
+      "sharpe": -0.134
+    },
+    {
+      "bitstring": "111000",
+      "names": [
+        "AAPL",
+        "GOOGL",
+        "JPM"
+      ],
+      "return_pct": -1.18,
+      "vol_pct": 22.21,
+      "sharpe": -0.143
+    },
+    {
+      "bitstring": "011010",
+      "names": [
+        "GOOGL",
+        "JPM",
+        "XOM"
+      ],
+      "return_pct": -2.22,
+      "vol_pct": 17.88,
+      "sharpe": -0.236
+    },
+    {
+      "bitstring": "010011",
+      "names": [
+        "GOOGL",
+        "XOM",
+        "PG"
+      ],
+      "return_pct": -1.56,
+      "vol_pct": 14.88,
+      "sharpe": -0.239
+    },
+    {
+      "bitstring": "011001",
+      "names": [
+        "GOOGL",
+        "JPM",
+        "PG"
+      ],
+      "return_pct": -2.14,
+      "vol_pct": 15.39,
+      "sharpe": -0.269
+    }
+  ],
+  "exact_pareto": [
+    {
+      "bitstring": "000111",
+      "names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "return_pct": 3.97,
+      "vol_pct": 12.2,
+      "sharpe": 0.161
+    },
+    {
+      "bitstring": "100101",
+      "names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "return_pct": 5.01,
+      "vol_pct": 13.52,
+      "sharpe": 0.223
+    }
+  ],
+  "qaoa_pareto": [
+    {
+      "bitstring": "000111",
+      "names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "return_pct": 3.97,
+      "vol_pct": 12.2,
+      "sharpe": 0.161
+    },
+    {
+      "bitstring": "100101",
+      "names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "return_pct": 5.01,
+      "vol_pct": 13.52,
+      "sharpe": 0.223
+    }
+  ],
+  "sweep": [
+    {
+      "w": 0.0,
+      "exact_bitstring": "100101",
+      "exact_feasible": true,
+      "exact_energy": -0.6928818649076618,
+      "qaoa_energy": -0.08096054439372989,
+      "gap": 0.6119213205139319,
+      "p_ground": 0.05368894769594725,
+      "feasible_mass": 0.9517159127831801,
+      "shot_feasibility": 0.950927734375,
+      "qaoa_best_bitstring": "100101",
+      "qaoa_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "exact_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "gammas": [
+        0.19541392985747752,
+        0.7597181172738455
+      ],
+      "betas": [
+        0.4843653146867447,
+        0.8917104481727997
+      ]
+    },
+    {
+      "w": 0.1,
+      "exact_bitstring": "100101",
+      "exact_feasible": true,
+      "exact_energy": -0.5705261431617927,
+      "qaoa_energy": -0.021878098576490694,
+      "gap": 0.548648044585302,
+      "p_ground": 0.053971927050509676,
+      "feasible_mass": 0.9694680201520598,
+      "shot_feasibility": 0.97216796875,
+      "qaoa_best_bitstring": "100101",
+      "qaoa_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "exact_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "gammas": [
+        0.191768061764745,
+        0.7581089128544874
+      ],
+      "betas": [
+        0.4834111029822415,
+        0.8946378713673099
+      ]
+    },
+    {
+      "w": 0.2,
+      "exact_bitstring": "100101",
+      "exact_feasible": true,
+      "exact_energy": -0.4481704214159272,
+      "qaoa_energy": 0.07753324727002117,
+      "gap": 0.5257036686859484,
+      "p_ground": 0.05341798166677576,
+      "feasible_mass": 0.9697095151655873,
+      "shot_feasibility": 0.9716796875,
+      "qaoa_best_bitstring": "100101",
+      "qaoa_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "exact_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "gammas": [
+        0.19108827309451334,
+        0.7564877568051311
+      ],
+      "betas": [
+        0.4840144796958714,
+        0.8950636951701332
+      ]
+    },
+    {
+      "w": 0.3,
+      "exact_bitstring": "100101",
+      "exact_feasible": true,
+      "exact_energy": -0.32581469967005816,
+      "qaoa_energy": 0.21637949443896146,
+      "gap": 0.5421941941090196,
+      "p_ground": 0.05195694288047054,
+      "feasible_mass": 0.9527086980524588,
+      "shot_feasibility": 0.95849609375,
+      "qaoa_best_bitstring": "100101",
+      "qaoa_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "exact_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "gammas": [
+        0.19120720143987,
+        0.7544683227090412
+      ],
+      "betas": [
+        0.48451571608533633,
+        0.8951232690233905
+      ]
+    },
+    {
+      "w": 0.4,
+      "exact_bitstring": "100101",
+      "exact_feasible": true,
+      "exact_energy": -0.20345897792419265,
+      "qaoa_energy": 0.3942240491226826,
+      "gap": 0.5976830270468753,
+      "p_ground": 0.04963710641526504,
+      "feasible_mass": 0.9193117486771507,
+      "shot_feasibility": 0.91748046875,
+      "qaoa_best_bitstring": "100101",
+      "qaoa_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "exact_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "gammas": [
+        0.19172057797799713,
+        0.7521110032588038
+      ],
+      "betas": [
+        0.48459049911454066,
+        0.8950154960793288
+      ]
+    },
+    {
+      "w": 0.5,
+      "exact_bitstring": "100101",
+      "exact_feasible": true,
+      "exact_energy": -0.08110325617832359,
+      "qaoa_energy": 0.6100509219292929,
+      "gap": 0.6911541781076165,
+      "p_ground": 0.04655889032874554,
+      "feasible_mass": 0.8711195859897193,
+      "shot_feasibility": 0.871826171875,
+      "qaoa_best_bitstring": "100101",
+      "qaoa_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "exact_names": [
+        "AAPL",
+        "JNJ",
+        "PG"
+      ],
+      "gammas": [
+        0.19238602168446983,
+        0.7492916255237211
+      ],
+      "betas": [
+        0.48336702760711026,
+        0.8952335759168613
+      ]
+    },
+    {
+      "w": 0.6,
+      "exact_bitstring": "000111",
+      "exact_feasible": true,
+      "exact_energy": 0.03977166990669545,
+      "qaoa_energy": 0.8623229236844598,
+      "gap": 0.8225512537777644,
+      "p_ground": 0.0437295959333242,
+      "feasible_mass": 0.8102516106835114,
+      "shot_feasibility": 0.813720703125,
+      "qaoa_best_bitstring": "000111",
+      "qaoa_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "exact_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "gammas": [
+        0.19343297583041857,
+        0.7458890590526147
+      ],
+      "betas": [
+        0.4816625085417493,
+        0.8947344151890793
+      ]
+    },
+    {
+      "w": 0.7,
+      "exact_bitstring": "000111",
+      "exact_feasible": true,
+      "exact_energy": 0.13785885742650095,
+      "qaoa_energy": 1.1488285632481086,
+      "gap": 1.0109697058216076,
+      "p_ground": 0.040021414149378993,
+      "feasible_mass": 0.7392597746732408,
+      "shot_feasibility": 0.739013671875,
+      "qaoa_best_bitstring": "000111",
+      "qaoa_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "exact_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "gammas": [
+        0.19497978259864912,
+        0.7419919581924155
+      ],
+      "betas": [
+        0.47802149255246634,
+        0.8940416204314046
+      ]
+    },
+    {
+      "w": 0.8,
+      "exact_bitstring": "000111",
+      "exact_feasible": true,
+      "exact_energy": 0.23594604494629934,
+      "qaoa_energy": 1.4667337219412477,
+      "gap": 1.2307876769949484,
+      "p_ground": 0.03598034467413249,
+      "feasible_mass": 0.6618456182707331,
+      "shot_feasibility": 0.663330078125,
+      "qaoa_best_bitstring": "000111",
+      "qaoa_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "exact_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "gammas": [
+        0.19659471996416644,
+        0.7364897954299721
+      ],
+      "betas": [
+        0.4711327653678875,
+        0.8928961017559884
+      ]
+    },
+    {
+      "w": 0.9,
+      "exact_bitstring": "000111",
+      "exact_feasible": true,
+      "exact_energy": 0.33403323246610483,
+      "qaoa_energy": 1.7009457122828486,
+      "gap": 1.3669124798167438,
+      "p_ground": 0.027932929355443333,
+      "feasible_mass": 0.5884275038146106,
+      "shot_feasibility": 0.58740234375,
+      "qaoa_best_bitstring": "000111",
+      "qaoa_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "exact_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "gammas": [
+        0.44175458221007124,
+        0.6174847854711459
+      ],
+      "betas": [
+        0.3864790295137879,
+        1.0567717232679787
+      ]
+    },
+    {
+      "w": 1.0,
+      "exact_bitstring": "000111",
+      "exact_feasible": true,
+      "exact_energy": 0.4321204199858997,
+      "qaoa_energy": 1.5338827038558753,
+      "gap": 1.1017622838699757,
+      "p_ground": 0.03434497723454224,
+      "feasible_mass": 0.6768346671261094,
+      "shot_feasibility": 0.680908203125,
+      "qaoa_best_bitstring": "000111",
+      "qaoa_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "exact_names": [
+        "JNJ",
+        "XOM",
+        "PG"
+      ],
+      "gammas": [
+        0.17452232617894842,
+        1.4546291712611334
+      ],
+      "betas": [
+        -0.26661823391879313,
+        -0.015573317639144175
+      ]
+    }
+  ],
+  "combinatorics": {
+    "6_3": 20,
+    "10_5": 252,
+    "20_10": 184756,
+    "30_15": 155117520,
+    "50_25": 126410606437752
+  }
+}

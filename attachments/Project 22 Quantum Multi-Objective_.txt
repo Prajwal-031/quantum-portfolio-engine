@@ -1,0 +1,176 @@
+Project 22: Quantum Multi-Objective Portfolio Optimization
+
+
+Domain: Quantum Finance & Multi-Objective Optimization 
+Tech Stack: Open-Source Python (Qiskit SDK v2.x, qiskit-aer, qiskit-optimization, qiskit-finance, SciPy, NumPy, Pandas, Matplotlib)
+
+Resource Category
+Reference Link & Specific Section to Inspect
+Primary GitHub Reference Project
+Qiskit Finance Tutorials — Portfolio Optimization (01_portfolio_optimization.ipynb)
+IBM Quantum Tutorial (Official Qiskit v2)
+IBM Quantum Documentation Tutorials — Quantum Approximate Multi-Objective Optimization
+Secondary IBM Tutorial (QAOA Workflow)
+IBM Quantum Documentation Tutorials — Quantum Approximate Optimization Algorithm (QAOA)
+Reference Course 1 (Variational Loops)
+Variational Algorithm Design — Examples and Applications
+Reference Course 2 (Applied Quantum)
+IBM Quantum Learning — Quantum Computing in Practice
+
+
+
+
+
+
+1. Problem Statement, Purpose & Dataset Requirements
+
+Problem Statement
+
+In quantitative finance, constructing an optimal investment portfolio requires balancing two conflicting objectives simultaneously: maximizing expected financial return while minimizing portfolio volatility (risk), subject to real-world budget and diversification constraints. In Harry Markowitz's Modern Portfolio Theory (MPT), when asset selections are discrete binary decisions ("buy asset i" vs. "do not buy asset i") across n candidate assets with a fixed budget of B assets, the problem becomes a combinatorial Quadratic Unconstrained Binary Optimization (QUBO) problem. As the asset universe grows, the number of valid combinations grows combinatorially (n choose B), and tracing out the full trade-off curve between risk and return requires solving multiple NP-hard optimization instances.
+
+Project Purpose
+
+Your goal as an intern is to build an end-to-end Quantum Multi-Objective Portfolio Optimization Engine in Python that:
+
+Computes Financial Return & Risk Matrices: Processes historical daily stock prices (or reproducible synthetic market time-series) to compute annualized expected return vectors (μ) and pairwise asset covariance matrices (Σ).
+Formulates Multi-Objective Portfolio QUBOs & Ising Hamiltonians: Encodes expected return (H_return), portfolio variance (H_risk), and hard budget constraints (Σ x_i = B via quadratic penalty H_penalty) into diagonal Pauli-Z Hamiltonians (SparsePauliOp).
+Traces the Quantum Pareto Frontier via Multi-Objective QAOA: Sweeps risk-return preference weights w ∈ [0, 1] using parameterized QAOA circuits and StatevectorEstimator / StatevectorSampler to discover non-dominated portfolios across the entire risk-return trade-off spectrum.
+Benchmarks Against Classical Exact Solvers & Noisy Hardware: Compares the QAOA-discovered Pareto frontier, Sharpe ratios, and constraint feasibility rates against exact classical enumeration (NumPyMinimumEigensolver) and noisy AerSimulator runs.
+
+Dataset & Input Requirements
+
+Financial Time-Series Dataset (6 Assets, 252 Trading Days): Unlike beginner circuit projects, this project consumes real or synthetic asset price series:
+Reproducible Synthetic Market Data (Offline Baseline): Generated via qiskit_finance.data_providers.RandomDataProvider (6 tickers across 252 daily steps with fixed random seed for deterministic testing).
+Real Historical Stock Market Data (Live Benchmark): Historical daily adjusted closing prices for 6 equities across diverse sectors (for example, AAPL, GOOGL, JPM, JNJ, XOM, PG) over 1 year (252 trading days) fetched via yfinance or loaded from a local .csv file.
+Generated Experimental Data: Running the optimizer produces expected return vectors μ, covariance matrices Σ, optimal bitstrings x* across weight sweeps w, Pareto frontier scatter plots (Risk vs. Expected Return), Sharpe ratio rankings, and Hypervolume quality scores.
+
+2. Quantum Computing Terminology & Concept Primer
+
+Review these core terms before jumping into the solution architecture. Every financial and quantum optimization concept used in this project is defined below in plain language alongside its mathematical representation.
+
+Binary Decision Vector (x ∈ {0, 1}ⁿ): A binary string of length n qubits where x_i = 1 means asset i is included in the portfolio and x_i = 0 means asset i is excluded.
+Expected Return Vector (μ) & Covariance Matrix (Σ):
+μ_i: The historical mean daily (or annualized) return of asset i. Total portfolio expected return is R(x) = μᵀ x = Σ μ_i x_i.
+Σ_ij: The covariance measuring how asset i and asset j move together. Total portfolio variance (risk squared) is Risk(x) = xᵀ Σ x = Σ Σ Σ_ij x_i x_j. Diversifying into negatively or weakly correlated assets lowers xᵀ Σ x.
+Budget Constraint & Quadratic Penalty Term: To enforce selecting exactly B assets out of n (Σ x_i = B), we add a quadratic penalty term multiplied by a large positive scalar A to the objective function:Penalty(x) = A · (Σ x_i - B)² Whenever Σ x_i == B, the penalty is 0; whenever the budget is violated (Σ x_i ≠ B), the penalty adds +A, +4A, etc., pushing invalid bitstrings into high-energy excited states.
+Multi-Objective Optimization & Pareto Dominance: When optimizing two conflicting objectives—minimizing risk f₁(x) = xᵀ Σ x and maximizing return f₂(x) = μᵀ x—no single portfolio beats all others on both metrics simultaneously. A portfolio x* is Pareto-optimal (non-dominated) if no other feasible portfolio achieves strictly higher return without also taking on higher risk (or strictly lower risk without sacrificing return).
+Pareto Frontier: The curve connecting all Pareto-optimal portfolios plotted on a 2D chart of Portfolio Volatility (√(xᵀ Σ x)) on the x-axis versus Expected Return (μᵀ x) on the y-axis.
+Sharpe Ratio: A standard financial metric measuring risk-adjusted return (excess return per unit of volatility):Sharpe(x) = (μᵀ x - r_f) / √(xᵀ Σ x) where r_f is the risk-free interest rate (e.g., 0.02 or 2%). The portfolio with the highest Sharpe ratio is the Tangency Portfolio.
+Scalarized Multi-Objective Ising Hamiltonian (H(w)): By assigning a preference weight w ∈ [0, 1] (w = 0 prioritizes pure maximum return; w = 1 prioritizes pure minimum risk) and mapping x_i = (1 - Z_i) / 2, the multi-objective QUBO transforms into a parameterized Pauli-Z Hamiltonian:H(w) = w · H_risk + (1 - w) · H_return + H_penalty
+Hypervolume Indicator (HV): A standard multi-objective benchmark metric measuring the area (in 2D objective space) dominated by the discovered Pareto frontier relative to a worst-case reference point. Higher Hypervolume indicates a broader, more accurate Pareto frontier.
+
+3. Why These Specific Concepts & Algorithms Are Used
+
+Understanding why each financial and quantum modeling choice is made prevents you from treating portfolio optimization as a black-box solver call:
+
+Why Must Covariance (Σ_ij) Be Modeled as Two-Qubit Z_i Z_j Interactions? Expected return (Σ μ_i x_i) is purely linear in x_i, meaning a classical computer could sort assets from highest to lowest return in O(n log n) time without a quantum computer. Portfolio risk (Σ Σ Σ_ij x_i x_j), however, couples every pair of assets (i, j) quadratically! Under the Ising mapping x_i = (1 - Z_i)/2, cross-asset correlations Σ_ij x_i x_j map directly onto two-qubit entangling RZZ gates—capturing diversification interactions across all 2ⁿ combinations simultaneously.
+Why Tune the Budget Penalty Multiplier A Carefully? Choosing the penalty weight A in A · (Σ x_i - B)² requires balancing two failure modes:
+If A is too small, the optimizer ignores the budget constraint and buys all n assets (or 0 assets) to artificially inflate return or zero out risk.
+If A is too large, H_penalty dominates the energy landscape, flattening out the subtle differences between good and bad portfolios and making it difficult for QAOA's classical optimizer (COBYLA / SPSA) to resolve the Pareto frontier. Setting A to roughly 1.5× to 2.0× the maximum single-asset return/risk spread ensures strict feasibility without drowning out the objective signal.
+Why Sweep Weight w (or Use Multi-Objective QAOA) Instead of Solving Once? Different investors have different risk tolerances: a pension fund wants the minimum-variance portfolio (w ≈ 0.9), whereas a growth fund wants the maximum-Sharpe or high-return portfolio (w ≈ 0.2). Sweeping w across [0.0, 0.1, ..., 1.0]—and warm-starting each QAOA run using the optimal angles (γ*, β*) from the neighboring weight w_{k-1}—traces out the entire efficient frontier rapidly.
+Why Filter Infeasible Bitstrings (Σ x_i ≠ B) During Post-Processing? Because QAOA is an approximate variational algorithm, sampling 4,096 shots yields a probability distribution where 75%–95% of shots obey Σ x_i = B and a small fraction violate the budget due to finite depth p or hardware noise. Filtering out bitstrings whose Hamming weight does not equal B before evaluating Pareto dominance guarantees 100% constraint-compliant recommendations.
+
+
+4. End-to-End Solution Architecture
+
+Stage
+Module Responsibility
+Input → Output
+1. Financial Data & Risk Engine (market_data.py)
+Fetches or generates daily asset prices, computes daily log/percentage returns, annualized mean vector μ, and annualized covariance matrix Σ.
+Stock tickers / seed → μ vector & Σ matrix
+2. Multi-Objective QUBO/Ising Builder (portfolio_qubo.py)
+Constructs separate SparsePauliOp operators for H_risk, H_return, and H_penalty, plus an exact classical brute-force Pareto solver for ground-truth benchmarking.
+μ, Σ, budget B, weight w → SparsePauliOp H(w) & exact Pareto front
+3. Weighted QAOA Frontier Solver (mo_qaoa_solver.py)
+Sweeps preference weights w ∈ [0, 1], optimizes p-layer QAOAAnsatz via StatevectorEstimator + COBYLA (with warm-starting), and samples portfolios via StatevectorSampler.
+H(w) sweep, depth p → Candidate portfolios & bitstring probabilities
+4. Pareto & Sharpe Benchmarker (pareto_analyzer.py)
+Filters feasible (Σ x_i == B) portfolios, extracts non-dominated Pareto solutions, computes Sharpe ratios and Hypervolume indicator, and plots QAOA vs. Exact Pareto curves.
+Candidate portfolios + noise model → Efficient frontier & Sharpe report
+
+
+5. Step-by-Step Build Guide (With GitHub & Tutorial References)
+
+Follow these seven sequential stages and inspect the exact referenced sections in the Qiskit Finance notebook and IBM Quantum Tutorials to implement each module yourself:
+
+Set Up the Environment & Compute Asset Statistics (market_data.py) Create a Python 3.10+ virtual environment with qiskit, qiskit-aer, qiskit-optimization, qiskit-finance, pandas, scipy, numpy, and matplotlib installed (optionally yfinance for live equity prices). Organize your project into modular files (market_data.py, portfolio_qubo.py, mo_qaoa_solver.py, pareto_analyzer.py, and main.py). Load n = 6 assets over 252 trading days, compute daily returns r_t = (P_t - P_{t-1}) / P_{t-1}, and calculate the annualized expected return vector μ (mean * 252) and covariance matrix Σ (cov * 252).
+Where to refer for code: Inspect Step 1 (Generate random data / Load financial time-series — RandomDataProvider) (In [1]–In [4]) in 01_portfolio_optimization.ipynb.
+Compute the Exact Classical Pareto Frontier Baseline (portfolio_qubo.py) Before running any quantum circuits, enumerate all 2⁶ = 64 binary portfolios classically, keep the C(6, 3) = 20 feasible portfolios satisfying Σ x_i == 3, compute each portfolio's expected return μᵀ x, volatility √(xᵀ Σ x), and Sharpe ratio, and extract the exact classical Pareto-optimal subset (num_pareto_exact portfolios). This serves as your ground-truth benchmark.
+Where to refer for code: Refer to the classical NumPyMinimumEigensolver reference comparison in Step 2 (NumPyMinimumEigensolver solution) of 01_portfolio_optimization.ipynb and the multi-objective Pareto evaluation metrics in IBM Quantum Tutorial — Quantum Approximate Multi-Objective Optimization.
+Build the Parameterized Multi-Objective QUBO & Ising Hamiltonian H(w) Use qiskit_finance.applications.PortfolioOptimization (or build the quadratic program directly via QuadraticProgram) for n = 6 assets, risk factor q, and budget B = 3. Generate normalized Pauli Hamiltonians for risk (H_risk), negative return (H_return), and budget penalty (H_penalty) so you can combine them cleanly for any preference weight w ∈ [0, 1]: H(w) = w * H_risk + (1 - w) * H_return + penalty * H_penalty.
+Where to refer for code: Check Formulating the Portfolio Optimization QUBO (PortfolioOptimization and .to_quadratic_program()) in 01_portfolio_optimization.ipynb and Step 1: Map classical inputs to a quantum problem in IBM Quantum Tutorial — Quantum Approximate Multi-Objective Optimization.
+Construct the QAOA Circuit & Run a Single-Weight Optimization Test Instantiate a p = 2 layer QAOAAnsatz(cost_operator=H(w=0.5), reps=2) and optimize its 4 variational angles (γ₁, γ₂, β₁, β₂) using StatevectorEstimator and scipy.optimize.minimize(..., method="COBYLA"). Sample 4,096 shots with StatevectorSampler, verify that the top-ranked bitstrings satisfy Σ x_i == 3, and print the selected stock tickers.
+Where to refer for code: Inspect Step 3 (Solution using QAOA) in 01_portfolio_optimization.ipynb and Step 2 & Step 3 in IBM Quantum Tutorial — Quantum Approximate Multi-Objective Optimization.
+Sweep Risk-Return Weights w ∈ [0, 1] with Warm-Starting to Trace the Pareto Front Loop over 11 preference weights w = [0.0, 0.1, 0.2, ..., 1.0]. At each weight w_k, initialize COBYLA with the converged optimal parameters (γ*, β*) from w_{k-1} (warm-starting), sample the top bitstrings from StatevectorSampler, collect all unique feasible portfolios discovered across the sweep, and filter them down to the non-dominated QAOA Pareto Frontier.
+Where to refer for code: Follow the multi-weight / multi-objective sampling and Pareto front extraction workflow in Step 3 & Step 4 of IBM Quantum Tutorial — Quantum Approximate Multi-Objective Optimization.
+Visualize the Efficient Frontier, Asset Allocation & Hypervolume Score Generate a two-panel executive financial chart:
+Panel 1 (Risk-Return Efficient Frontier): Scatter plot of all 20 feasible portfolios in gray, the exact classical Pareto curve in solid black, the QAOA-discovered Pareto points in blue stars, and the Maximum-Sharpe (Tangency) portfolio highlighted with an annotation callout.
+Panel 2 (Portfolio Composition Stacked Bar Chart): Shows which specific assets (1 vs. 0) are selected as investor preference moves from Minimum-Risk (w = 1.0) to Maximum-Return (w = 0.0).
+Where to refer for code: Review the Pareto frontier scatter plots and Hypervolume comparison charts in Step 4: Analyze the results of IBM Quantum Tutorial — Quantum Approximate Multi-Objective Optimization.
+Benchmark Noisy QPU Execution & Constraint Feasibility Rate (AerSimulator) Re-run your w = 0.5 balanced portfolio QAOA circuit on AerSimulator with a 1.5% two-qubit CX depolarizing + 3% readout noise model (shots = 4096). Compare the Constraint Feasibility Rate (percentage of shots where Σ x_i == 3) and Sharpe Ratio of the top post-selected bitstring against the ideal noiseless simulator.
+Where to refer for code: Compare ideal vs. hardware execution and post-selection filtering in IBM Quantum Tutorial — Quantum Approximate Multi-Objective Optimization.
+
+6. Project Conclusion: What Is Built, Benchmarks & Key Insights
+
+Summary of What Was Accomplished
+
+By completing this project, you have built a quantitative finance optimization system that solves discrete multi-objective portfolio selection using hybrid quantum algorithms:
+
+Financial Risk-Return Hamiltonian Compiler: Translated empirical asset return vectors (μ), covariance matrices (Σ), and integer budget constraints (Σ x_i = B) into parameterized Pauli-Z Hamiltonians.
+Warm-Started Multi-Objective QAOA Solver: Traced out the efficient Pareto frontier across risk-return preferences w ∈ [0, 1], discovering minimum-variance, maximum-Sharpe, and maximum-return portfolios.
+Quantitative Finance & Noise Benchmark: Validated Pareto Hypervolume recovery against exact classical enumeration and measured constraint feasibility under realistic QPU noise.
+
+Reference Verification Benchmarks
+
+Use this reference table to validate your Multi-Objective Portfolio Optimization engine (n = 6 assets, budget B = 3 assets, 20 feasible portfolios, p = 2 QAOA layers, shots = 4096):
+
+Investor Regime / Solver
+Selected Portfolio (x*)
+Annualized Return (μᵀ x)
+Annualized Volatility (√(xᵀ Σ x))
+Sharpe Ratio (r_f = 2%)
+Constraint Feasibility (Σ x_i = 3)
+Exact Classical Min-Risk (w = 1.0)
+"010110" (Defensive mix)
+11.4%
+13.2% (Lowest risk)
+0.71
+100.0% (Exact baseline)
+QAOA Min-Risk (w = 1.0, Ideal)
+"010110" (Matches exact)
+11.4%
+13.2%
+0.71
+~92.4% of shots feasible
+Exact Classical Max-Sharpe (w = 0.5)
+"101010" (Balanced mix)
+18.6%
+16.8%
+0.99 (Optimal risk-adjusted)
+100.0% (Exact baseline)
+QAOA Max-Sharpe (w = 0.5, Ideal)
+"101010" (Matches exact)
+18.6%
+16.8%
+0.99
+~89.1% of shots feasible
+Exact Classical Max-Return (w = 0.0)
+"110001" (Growth mix)
+24.2% (Highest return)
+25.4%
+0.87
+100.0% (Exact baseline)
+Noisy QAOA (w = 0.5, 1.5% CX Error)
+"101010" (Top feasible mode)
+18.6%
+16.8%
+0.99 (After post-selection)
+~64.5% of shots feasible
+
+
+Key Takeaways & Engineering Pitfalls to Remember
+
+All-to-All Connectivity Cost in Portfolio QUBOs: Because every pair of stocks (i, j) has a non-zero covariance Σ_ij ≠ 0, the portfolio risk Hamiltonian H_risk forms a complete (fully connected) graph requiring n(n - 1)/2 two-qubit RZZ interactions per QAOA layer (15 pairs for n = 6). On superconducting QPUs with limited nearest-neighbor heavy-hex connectivity, transpiling dense all-to-all graphs inserts extra SWAP gates—making shallow depth (p = 1 or p = 2) and zero-threshold pruning of tiny covariances (|Σ_ij| < 10⁻⁴) valuable hardware optimizations.
+Normalize H_risk and H_return Before Applying Weight w: Annualized returns (~0.15) and variances (~0.03) have different numerical scales. Rescaling H_risk and H_return by their respective spectral ranges before combining w · H_risk + (1 - w) · H_return ensures w = 0.5 genuinely weights risk and return equally.
+Post-Selection Is Free and Essential: Always filter measured Sampler bitstrings by bitstring.count("1") == B before ranking portfolios—this simple O(1) classical check eliminates noise-induced budget violations at zero extra quantum cost.
