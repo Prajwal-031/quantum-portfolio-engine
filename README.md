@@ -216,12 +216,7 @@ All assets in `public/` and the open-graph configuration are owned by the projec
 
 ---
 
-## Limitations
 
-- Quantum sampling is simulated (statevector). No real quantum hardware is required or connected.
-- Exact enumeration is practical only for small universes (typically ≤ 10 names).
-- The quadratic cash penalty is soft; feasibility is enforced by the post-sampling check.
-- Paper-only — the system does not connect to any broker or exchange.
 
 ---
 
@@ -233,11 +228,6 @@ All assets in `public/` and the open-graph configuration are owned by the projec
 - Additional covariance estimators and transaction-cost terms
 - Formal verification of the interlock state machine
 
----
-
-## Disclaimer
-
-Q-Bus is a research and educational prototype. It generates paper proposals only. It is not a trading system, does not provide investment advice, and must not be used to route live orders.
 
 ---
 
